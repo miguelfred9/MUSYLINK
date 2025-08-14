@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion – MusyLink</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css"/>
+  
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo">
+      <h1>MusyLink</h1>
+      <p class="texte">Votre passerelle vers le son</p>
+    </div>
+
+    <form method="POST" action="/login"> <!-- je dois relier sa plustard au code python-->
+      <div class="mb-3">
+        <label for="email" class="form-label">Adresse email</label>
+        <input type="email" class="form-control" id="email" name="email" placeholder="veuillez entrer votre email" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Mot de passe</label>
+        <input type="password" class="form-control" id="password" name="password" placeholder="veuillez entrer votre mots de passe" required>
+      </div>
+
+      <button type="submit" class="btn btn-musylink w-100">Se connecter</button>
+
+      <a href="#" class="forget">Mot de passe oublié ?</a>
+    </form>
+
+    <div class="oublie">
+      © MusyLink 2025
+    </div>
+  </div>
+
+</body>
+</html>
+

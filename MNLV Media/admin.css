@@ -1,0 +1,48 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f5f6fa;
+}
+
+#wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+#sidebar-wrapper {
+  min-width: 240px;
+  max-width: 240px;
+  background-color: #fff;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+}
+
+.sidebar-heading {
+  font-size: 1.5rem;
+}
+
+.list-group-item {
+  border: none;
+  padding: 0.8rem 1rem;
+}
+
+.list-group-item.active {
+  background-color: #e94560;
+  color: white;
+}
+
+/* STATS CARDS */
+.stat-card {
+  background-color: #fff;
+  padding: 1.2rem;
+  border-left: 5px solid #e94560;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-radius: 6px;
+}
+
+.stat-card span {
+  display: block;
+  font-size: 1.4rem;
+  margin-top: 5px;
+  color: #333;
+}
+

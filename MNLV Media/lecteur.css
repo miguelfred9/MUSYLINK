@@ -1,0 +1,108 @@
+:root {
+  --main-color: #e94560;
+  --bg-color: #f7f7f7;
+  --text-color: #2d2d2d;
+}
+
+/* Appliquer un fond propre au body */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--bg-color);
+  margin: 0;
+  padding-top: 40px; /* pour laisser de l’espace à la navbar */
+}
+
+/* Centrer le lecteur dans la page sans 100vh */
+.player-container {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  padding: 2rem;
+  text-align: center;
+  max-width: 400px;
+  margin: 40px auto;
+}
+
+/* Conteneur du disque */
+.cover-container {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid var(--main-color);
+}
+
+/* Image disque tournante */
+.rotating-disc {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: spin 5s linear infinite;
+  animation-play-state: paused;
+  border-radius: 50%;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Infos musique */
+.info h2 {
+  margin: 0;
+  color: var(--main-color);
+}
+
+.info h4 {
+  margin: 5px 0 20px;
+  color: #666;
+}
+
+/* Boutons et vitesse */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.controls button {
+  background-color: var(--main-color);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.controls button:hover {
+  background-color: #f06277;
+}
+
+.controls select {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* Barre de progression */
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#progressBar {
+  flex-grow: 1;
+  width: 60%;
+  min-width: 150px;
+}

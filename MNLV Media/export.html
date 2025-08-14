@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MusyLink – Export Playlists CSV</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="d-flex" id="wrapper">
+    <!-- Sidebar -->
+    <div class="bg-light border-end" id="sidebar-wrapper">
+      <div class="sidebar-heading text-danger fw-bold px-3 py-2">🎧 MusyLink</div>
+      <div class="list-group list-group-flush">
+        <a href="admin.html" class="list-group-item list-group-item-action">🏠 Tableau de bord</a>
+        <a href="import_csv.html" class="list-group-item list-group-item-action">📥 Import CSV</a>
+        <a href="nettoyage_csv.html" class="list-group-item list-group-item-action">🧼 Nettoyage</a>
+        <a href="fusion.html" class="list-group-item list-group-item-action">🔗 Fusion</a>
+        <a href="traitement_audio.html" class="list-group-item list-group-item-action">🧠 Traitement Audio</a>
+        <a href="export.html" class="list-group-item list-group-item-action active">💾 Export</a>
+        <a href="stats.html" class="list-group-item list-group-item-action">📊 Statistiques</a>
+      </div>
+    </div>
+
+    <!-- Page Content -->
+    <div id="page-content-wrapper" class="w-100">
+      <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-4">
+        <div class="container-fluid">
+          <span class="navbar-brand fw-bold text-danger">Export CSV</span>
+          <div class="ms-auto">
+            <div class="dropdown">
+              <a class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                <i class="fas fa-user-shield me-2"></i>Admin01
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="parametre.html">Paramètres</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="Deconnexion.html">Déconnexion</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="container-fluid px-4 py-4">
+        <h2 class="text-danger mb-4">💾 Exporter des playlists / fichiers CSV</h2>
+
+        <p>Choisissez un ou plusieurs fichiers CSV à télécharger.</p>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th scope="col"><input type="checkbox" id="selectAll" aria-label="Sélectionner tout"/></th>
+                <th scope="col">Nom du fichier</th>
+                <th scope="col">Date de création</th>
+                <th scope="col">Nombre de chansons</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="fileList">
+              <!-- Lignes générées par JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="d-flex justify-content-end mt-3">
+          <button id="exportBtn" class="btn btn-musylink" disabled>
+            <i class="fas fa-download me-2"></i>Télécharger la sélection
+          </button>
+        </div>
+
+        <div id="message" class="mt-3"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle + FontAwesome JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+
+  <!-- Script JS -->
+  <script>
+    'use strict';
+
+    // Simulation des fichiers CSV à exporter (normalement à venir du backend)
+    const csvFiles = [
+      {id: 1, name: "playlist_rock_nettoyee.csv", date: "2025-08-01", songsCount: 56, url: "exports/playlist_rock_nettoyee.csv"},
+      {id: 2, name: "fusion_rap_chill.csv", date: "2025-08-05", songsCount: 112, url: "exports/fusion_rap_chill.csv"},
+      {id: 3, name: "playlist_pop_nettoyee.csv", date: "2025-08-03", songsCount: 34, url: "exports/playlist_pop_nettoyee.csv"},
+      {id: 4, name: "playlist_jazz_nettoyee.csv", date: "2025-07-28", songsCount: 22, url: "exports/playlist_jazz_nettoyee.csv"}
+    ];
+
+    const fileListTbody = document.getElementById('fileList');
+    const selectAllCheckbox = document.getElementById('selectAll');
+    const exportBtn = document.getElementById('exportBtn');
+    const messageDiv = document.getElementById('message');
+
+    // Génération dynamique du tableau
+    function renderFileList() {
+      fileListTbody.innerHTML = '';
+      csvFiles.forEach(file => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><input type="checkbox" class="file-checkbox" data-id="${file.id}" aria-label="Sélectionner ${file.name}"/></td>
+          <td>${file.name}</td>
+          <td>${file.date}</td>
+          <td>${file.songsCount}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-danger download-single" data-url="${file.url}" aria-label="Télécharger ${file.name}">
+              <i class="fas fa-file-download"></i> Télécharger
+            </button>
+          </td>
+        `;
+        fileListTbody.appendChild(tr);
+      });
+    }
+
+    // Gestion du bouton "Select All"
+    selectAllCheckbox.addEventListener('change', (e) => {
+      const checked = e.target.checked;
+      document.querySelectorAll('.file-checkbox').forEach(cb => {
+        cb.checked = checked;
+      });
+      toggleExportBtn();
+    });
+
+    // Activer / désactiver bouton export selon sélection
+    function toggleExportBtn() {
+      const anyChecked = Array.from(document.querySelectorAll('.file-checkbox')).some(cb => cb.checked);
+      exportBtn.disabled = !anyChecked;
+    }
+
+    // Écoute sur chaque checkbox individuelle
+    fileListTbody.addEventListener('change', (e) => {
+      if (e.target.classList.contains('file-checkbox')) {
+        // Si une checkbox est décochée, décocher "selectAll"
+        if (!e.target.checked) selectAllCheckbox.checked = false;
+        else {
+          // Si toutes sont cochées, cocher "selectAll"
+          const allChecked = Array.from(document.querySelectorAll('.file-checkbox')).every(cb => cb.checked);
+          selectAllCheckbox.checked = allChecked;
+        }
+        toggleExportBtn();
+      }
+    });
+
+    // Fonction utilitaire pour télécharger un fichier par URL
+    function downloadFile(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    // Gestion du clic sur les boutons "Télécharger" individuels
+    fileListTbody.addEventListener('click', (e) => {
+      if (e.target.closest('.download-single')) {
+        const btn = e.target.closest('.download-single');
+        const url = btn.dataset.url;
+        const filename = url.split('/').pop();
+        downloadFile(url, filename);
+        showMessage(`Téléchargement de "${filename}" lancé.`, 'success');
+      }
+    });
+
+    // Gestion du clic sur "Télécharger la sélection"
+    exportBtn.addEventListener('click', () => {
+      const selectedFiles = Array.from(document.querySelectorAll('.file-checkbox'))
+        .filter(cb => cb.checked)
+        .map(cb => csvFiles.find(f => f.id == cb.dataset.id));
+
+      if (selectedFiles.length === 0) {
+        showMessage("Veuillez sélectionner au moins un fichier à exporter.", "danger");
+        return;
+      }
+
+      if (selectedFiles.length === 1) {
+        // Un seul fichier -> téléchargement direct
+        const file = selectedFiles[0];
+        downloadFile(file.url, file.name);
+        showMessage(`Téléchargement de "${file.name}" lancé.`, 'success');
+      } else {
+        // Plusieurs fichiers -> générer un ZIP (simulé ici)
+        // Note : impossible sans backend ou librairie JS spécialisée côté client (JSZip par ex.)
+        showMessage("Téléchargement multiple : génération d’un ZIP simulée. Implémentation backend nécessaire.", "info");
+      }
+    });
+
+    // Affichage message utilisateur
+    function showMessage(msg, type = "info") {
+      messageDiv.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">
+        ${msg}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+      </div>`;
+    }
+
+    // Initialisation
+    renderFileList();
+  </script>
+
+  <style>
+    .btn-musylink {
+      background-color: #e94560;
+      color: white;
+      border: none;
+    }
+    .btn-musylink:hover {
+      background-color: #ff6b81;
+    }
+  </style>
+</body>
+</html>
